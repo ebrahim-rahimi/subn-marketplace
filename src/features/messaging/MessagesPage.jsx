@@ -7,8 +7,9 @@ export function Msgs({ id }) {
     [t, setT] = useState('')
   const mine = db.convs.filter((c) => (c.buyer === me.id || c.seller === me.id) && !c.arch),
     c = mine.find((x) => x.id === id)
+  const hasUnread = !!c && unreadIn(c, me.id) > 0
   useEffect(() => {
-    if (c && c.msgs.some((x) => x.from !== me.id && !x.read))
+    if (hasUnread)
       upd((d) =>
         d.convs
           .find((x) => x.id === id)
@@ -16,7 +17,7 @@ export function Msgs({ id }) {
             if (x.from !== me.id) x.read = 1
           })
       )
-  }, [id, c?.msgs.length])
+  }, [hasUnread, id, me.id, upd])
   const nm = (k) =>
     db.users.find((u) => u.id === (k.buyer === me.id ? k.seller : k.buyer))?.name || 'User'
   const send = (e) => {

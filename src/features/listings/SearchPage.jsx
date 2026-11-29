@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { sellerType } from '../../state/selectors.js'
 import { useC } from '../../state/StoreContext.js'
 import { CATS, CONDS } from '../../data/constants.js'
@@ -10,6 +10,8 @@ export function Search({ q }) {
   const { db, upd, me, go, toast, h } = useC(),
     [n, setN] = useState(12),
     g = (k) => q.get(k) || ''
+  const query = q.toString()
+  useEffect(() => setN(12), [query]) // new filters start again at the first page
   const set = (k, v) => {
     const u = new URLSearchParams(q)
     v ? u.set(k, v) : u.delete(k)

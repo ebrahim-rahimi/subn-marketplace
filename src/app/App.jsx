@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { C } from '../state/StoreContext.js'
 import { loadDb, saveDb } from '../state/storage.js'
 import { seed } from '../data/seed.js'
@@ -35,12 +35,15 @@ export default function App() {
     addEventListener('hashchange', f)
     return () => removeEventListener('hashchange', f)
   }, [])
-  const upd = (fn) =>
-    setDb((d) => {
-      const n = structuredClone(d)
-      fn(n)
-      return n
-    })
+  const upd = useCallback(
+    (fn) =>
+      setDb((d) => {
+        const n = structuredClone(d)
+        fn(n)
+        return n
+      }),
+    []
+  )
   const toast = (m) => {
     setTt(m)
     setTimeout(() => setTt(''), 2600)
@@ -51,6 +54,24 @@ export default function App() {
     q = new URLSearchParams(qs || ''),
     P = path.split('/').filter(Boolean)
   const prot = ['new', 'edit', 'favs', 'msgs', 'me', 'admin'].includes(P[0])
+  useEffect(() => {
+    const names = {
+      search: 'Search',
+      new: 'Sell an item',
+      edit: 'Edit listing',
+      favs: 'Favorites',
+      msgs: 'Messages',
+      me: 'My account',
+      admin: 'Admin',
+      login: 'Sign in',
+      register: 'Create account',
+      seller: 'Seller',
+      page: 'Information',
+    }
+    const seg = h.split('?')[0].split('/').filter(Boolean)
+    const title = seg[0] === 'ad' ? db.listings.find((l) => l.id === seg[1])?.title : names[seg[0]]
+    document.title = title ? title + ' · SUBN' : 'SUBN – Buy and sell near you'
+  }, [h, db.listings])
   let v
   if (prot && !me) v = <Auth mode="in" next={h} />
   else
