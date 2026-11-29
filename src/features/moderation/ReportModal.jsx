@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Modal } from '../../shared/ui/Modal.jsx'
 import { useC } from '../../state/StoreContext.js'
 import { REASONS } from '../../data/constants.js'
 import { rid } from '../../shared/lib/id.js'
@@ -8,9 +9,8 @@ export function Report({ l, close }) {
     [r, setR] = useState(REASONS[0]),
     [t, setT] = useState('')
   return (
-    <div className="mod" onClick={close}>
+    <Modal label="Report listing" onClose={close}>
       <form
-        onClick={(e) => e.stopPropagation()}
         onSubmit={(e) => {
           e.preventDefault()
           upd((d) =>
@@ -27,8 +27,6 @@ export function Report({ l, close }) {
           toast('Report sent to moderators')
           close()
         }}
-        role="dialog"
-        aria-label="Report listing"
       >
         <h2>Report this listing</h2>
         <label>Reason</label>
@@ -46,6 +44,6 @@ export function Report({ l, close }) {
           </button>
         </div>
       </form>
-    </div>
+    </Modal>
   )
 }

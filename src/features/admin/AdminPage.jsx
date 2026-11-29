@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { setListingStatus } from '../../state/actions.js'
 import { useC } from '../../state/StoreContext.js'
 import { eur } from '../../shared/lib/format.js'
 import { Empty } from '../../shared/ui/EmptyState.jsx'
@@ -7,10 +8,7 @@ export function Admin() {
   const { db, upd, me, toast } = useC(),
     [t, setT] = useState('stats')
   if (me.role !== 'admin') return <Empty t="Admins only" />
-  const sl = (id, s) =>
-    upd((d) => {
-      d.listings.find((l) => l.id === id).status = s
-    })
+  const sl = (id, s) => upd((d) => setListingStatus(d, id, s))
   return (
     <>
       <h1>Admin dashboard</h1>
@@ -166,7 +164,7 @@ export function Admin() {
             </tbody>
           </table>
         ) : (
-          <Empty t="No reports" a={<span />} />
+          <Empty t="No reports" a={null} />
         ))}
     </>
   )

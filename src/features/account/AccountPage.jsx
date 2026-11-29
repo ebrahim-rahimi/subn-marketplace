@@ -128,7 +128,7 @@ export function Account({ q }) {
               </tbody>
             </table>
           ) : (
-            <Empty t="You have no listings yet" a={<span />} />
+            <Empty t="You have no listings yet" a={null} />
           )}
         </>
       )}
@@ -176,7 +176,7 @@ export function Account({ q }) {
             </tbody>
           </table>
         ) : (
-          <Empty t="No orders yet" a={<span />} />
+          <Empty t="No orders yet" a={null} />
         ))}
       {t === 'saved' &&
         (db.saved.filter((s) => s.uid === me.id).length ? (
@@ -209,7 +209,7 @@ export function Account({ q }) {
             </tbody>
           </table>
         ) : (
-          <Empty t="No saved searches" a={<span />} />
+          <Empty t="No saved searches" a={null} />
         ))}
       {t === 'profile' && (
         <div style={{ maxWidth: 420 }}>

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Modal } from '../../shared/ui/Modal.jsx'
 import { useC } from '../../state/StoreContext.js'
 import { rid } from '../../shared/lib/id.js'
 import { eur } from '../../shared/lib/format.js'
@@ -31,49 +32,47 @@ export function Buy({ l, close }) {
     go('/me?tab=orders')
   }
   return (
-    <div className="mod" onClick={close}>
-      <div onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Checkout">
-        <h2>Checkout</h2>
-        <b>{l.title}</b>
-        <label>Delivery</label>
-        <select value={dl} onChange={(e) => setDl(e.target.value)}>
-          <option value="pickup">Local pickup (free)</option>
-          {l.ship && <option value="ship">Shipping (+€5.90)</option>}
-        </select>
-        <table>
-          <tbody>
-            <tr>
-              <td>Item</td>
-              <td>{eur(l.price)}</td>
-            </tr>
-            <tr>
-              <td>Buyer protection (5%)</td>
-              <td>{eur(fee)}</td>
-            </tr>
-            <tr>
-              <td>Delivery</td>
-              <td>{eur(sh)}</td>
-            </tr>
-            <tr>
-              <td>
-                <b>Total</b>
-              </td>
-              <td>
-                <b>{eur(tot)}</b>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-        <p className="mu">Demo checkout: no real payment is taken and no card data is stored.</p>
-        <div className="row">
-          <button className="btn" onClick={pay}>
-            Pay {eur(tot)}
-          </button>
-          <button className="btn o" onClick={close}>
-            Cancel
-          </button>
-        </div>
+    <Modal label="Checkout" onClose={close}>
+      <h2>Checkout</h2>
+      <b>{l.title}</b>
+      <label>Delivery</label>
+      <select value={dl} onChange={(e) => setDl(e.target.value)}>
+        <option value="pickup">Local pickup (free)</option>
+        {l.ship && <option value="ship">Shipping (+€5.90)</option>}
+      </select>
+      <table>
+        <tbody>
+          <tr>
+            <td>Item</td>
+            <td>{eur(l.price)}</td>
+          </tr>
+          <tr>
+            <td>Buyer protection (5%)</td>
+            <td>{eur(fee)}</td>
+          </tr>
+          <tr>
+            <td>Delivery</td>
+            <td>{eur(sh)}</td>
+          </tr>
+          <tr>
+            <td>
+              <b>Total</b>
+            </td>
+            <td>
+              <b>{eur(tot)}</b>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p className="mu">Demo checkout: no real payment is taken and no card data is stored.</p>
+      <div className="row">
+        <button className="btn" onClick={pay}>
+          Pay {eur(tot)}
+        </button>
+        <button className="btn o" onClick={close}>
+          Cancel
+        </button>
       </div>
-    </div>
+    </Modal>
   )
 }

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { unreadIn } from '../../state/selectors.js'
 import { useC } from '../../state/StoreContext.js'
 
 export function Msgs({ id }) {
@@ -53,7 +54,7 @@ export function Msgs({ id }) {
           {mine.length ? (
             mine.map((k) => {
               const li = db.listings.find((x) => x.id === k.lid),
-                u = k.msgs.filter((x) => x.from !== me.id && !x.read).length
+                u = unreadIn(k, me.id)
               return (
                 <a key={k.id} href={'#/msgs/' + k.id} className={'cv ' + (k.id === id ? 'on' : '')}>
                   <b>{nm(k)}</b> {u > 0 && <span className="st active">{u}</span>}

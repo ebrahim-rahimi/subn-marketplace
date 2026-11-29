@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { sellerType } from '../../state/selectors.js'
 import { useC } from '../../state/StoreContext.js'
 import { CATS, CONDS } from '../../data/constants.js'
 import { rid } from '../../shared/lib/id.js'
@@ -14,7 +15,7 @@ export function Search({ q }) {
     v ? u.set(k, v) : u.delete(k)
     go('/search?' + u, 1)
   }
-  const st = (l) => db.users.find((u) => u.id === l.seller)?.type
+  const st = (l) => sellerType(db, l)
   let r = db.listings.filter(
     (l) =>
       l.status === 'active' &&
