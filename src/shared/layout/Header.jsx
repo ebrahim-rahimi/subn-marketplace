@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { unreadTotal } from '../../state/selectors.js'
 import { useC } from '../../state/StoreContext.js'
 import { CATS, IC } from '../../data/constants.js'
 import { Logo } from '../ui/Logo.jsx'
@@ -28,11 +29,7 @@ export function Header() {
     setV(t)
     go('/search?q=' + encodeURIComponent(t))
   }
-  const un = me
-    ? db.convs
-        .filter((c) => c.buyer === me.id || c.seller === me.id)
-        .reduce((a, c) => a + c.msgs.filter((x) => x.from !== me.id && !x.read).length, 0)
-    : 0
+  const un = me ? unreadTotal(db, me.id) : 0
   const fc = me ? (db.favs[me.id] || []).length : 0
   return (
     <header>

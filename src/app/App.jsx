@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { C } from '../state/StoreContext.js'
-import { KEY } from '../data/constants.js'
+import { loadDb, saveDb } from '../state/storage.js'
 import { seed } from '../data/seed.js'
 import { Empty } from '../shared/ui/EmptyState.jsx'
 import { Header } from '../shared/layout/Header.jsx'
@@ -17,21 +17,15 @@ import { Account } from '../features/account/AccountPage.jsx'
 import { Auth } from '../features/auth/AuthPage.jsx'
 import { Admin } from '../features/admin/AdminPage.jsx'
 
-const load = () => {
-  try {
-    return JSON.parse(localStorage.getItem(KEY))
-  } catch {
-    return null
-  }
-}
 export default function App() {
-  const [db, setDb] = useState(() => load() || seed()),
+  const [db, setDb] = useState(() => loadDb() || seed()),
     [h, setH] = useState(location.hash.slice(1) || '/'),
     [tt, setTt] = useState('')
   useEffect(() => {
-    try {
-      localStorage.setItem(KEY, JSON.stringify(db))
-    } catch {}
+    if (!saveDb(db)) {
+      setTt('Storage is full: your latest changes may not be saved. Remove photos or old listings.')
+      setTimeout(() => setTt(''), 6000)
+    }
   }, [db])
   useEffect(() => {
     const f = () => {

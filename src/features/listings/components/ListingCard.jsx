@@ -1,20 +1,11 @@
-import { useC } from '../../../state/StoreContext.js'
 import { eur } from '../../../shared/lib/format.js'
+import { useFavorite } from '../../favorites/useFavorite.js'
 
 export function Card({ l }) {
-  const { db, upd, me, go, toast } = useC(),
-    f = me && (db.favs[me.id] || []).includes(l.id)
+  const { isFav: f, toggle } = useFavorite(l.id, '/ad/' + l.id, 'Sign in to save favorites')
   const tog = (e) => {
     e.preventDefault()
-    if (!me) {
-      toast('Sign in to save favorites')
-      return go('/login?next=' + encodeURIComponent('/ad/' + l.id))
-    }
-    upd((d) => {
-      const a = d.favs[me.id] || (d.favs[me.id] = [])
-      const i = a.indexOf(l.id)
-      i < 0 ? a.push(l.id) : a.splice(i, 1)
-    })
+    toggle()
   }
   return (
     <div className="card">

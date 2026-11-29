@@ -3,6 +3,7 @@ import { useC } from '../../state/StoreContext.js'
 import { rid } from '../../shared/lib/id.js'
 import { eur } from '../../shared/lib/format.js'
 import { Empty } from '../../shared/ui/EmptyState.jsx'
+import { useFavorite } from '../favorites/useFavorite.js'
 import { Card } from './components/ListingCard.jsx'
 import { Report } from '../moderation/ReportModal.jsx'
 import { Buy } from '../orders/CheckoutModal.jsx'
@@ -16,19 +17,22 @@ export function Ad({ id }) {
     [buy, setBuy] = useState(false)
   const l = db.listings.find((x) => x.id === id),
     tx = useRef(0)
+  const { isFav: fav, toggle: tog } = useFavorite(id, h)
   useEffect(() => {
     setI(0)
   }, [id])
   useEffect(() => {
-    if (!fs) return
+    if (!fs || !l) return
+    const n = l.imgs.length
+    const step = (d) => setI((x) => (x + d + n) % n)
     const k = (e) => {
       if (e.key === 'Escape') setFs(false)
-      if (e.key === 'ArrowRight') nx(1)
-      if (e.key === 'ArrowLeft') nx(-1)
+      if (e.key === 'ArrowRight') step(1)
+      if (e.key === 'ArrowLeft') step(-1)
     }
     addEventListener('keydown', k)
     return () => removeEventListener('keydown', k)
-  })
+  }, [fs, l])
   if (!l) return <Empty t="Listing not found" />
   const own = me?.id === l.seller,
     adm = me?.role === 'admin',
@@ -44,16 +48,7 @@ export function Ad({ id }) {
     }
     fn()
   }
-  const fav = me && (db.favs[me.id] || []).includes(l.id),
-    live = l.status === 'active'
-  const tog = () =>
-    need(() =>
-      upd((d) => {
-        const a = d.favs[me.id] || (d.favs[me.id] = [])
-        const k = a.indexOf(l.id)
-        k < 0 ? a.push(l.id) : a.splice(k, 1)
-      })
-    )
+  const live = l.status === 'active'
   const share = async () => {
     const u = location.href
     try {
@@ -62,7 +57,9 @@ export function Ad({ id }) {
         await navigator.clipboard.writeText(u)
         toast('Link copied')
       }
-    } catch {}
+    } catch {
+      // sharing was cancelled by the user
+    }
   }
   const contact = () =>
     need(() => {
