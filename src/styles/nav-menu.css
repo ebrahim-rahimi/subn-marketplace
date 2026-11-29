@@ -1,0 +1,44 @@
+.ic {
+  position: relative;
+  padding: 6px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  font-size: 18px;
+}
+.ic i {
+  position: absolute;
+  top: -2px;
+  right: 0;
+  background: var(--or);
+  color: #fff;
+  border-radius: 99px;
+  font: 700 11px/1 sans-serif;
+  padding: 3px 6px;
+  font-style: normal;
+}
+.menu {
+  position: absolute;
+  right: 0;
+  top: 110%;
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  min-width: 180px;
+  z-index: 30;
+}
+.menu a,
+.menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.menu a:hover,
+.menu button:hover {
+  background: var(--bg);
+}

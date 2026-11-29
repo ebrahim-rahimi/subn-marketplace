@@ -1,0 +1,38 @@
+.toast {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--teal);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 99px;
+  z-index: 80;
+  box-shadow: 0 4px 18px #0004;
+}
+.bar {
+  display: none;
+}
+footer {
+  background: var(--teal);
+  color: #f9efe5;
+  margin-top: 40px;
+  padding: 28px 16px;
+}
+footer .in {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+footer a {
+  display: block;
+  opacity: 0.85;
+  padding: 2px 0;
+}
+.emp {
+  text-align: center;
+  padding: 50px 16px;
+  color: var(--mu);
+}

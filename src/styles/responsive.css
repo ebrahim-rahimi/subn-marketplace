@@ -1,0 +1,36 @@
+@media (max-width: 860px) {
+  .two,
+  .flt,
+  .ms {
+    grid-template-columns: 1fr;
+  }
+  .stick {
+    position: static;
+  }
+  .bar {
+    display: flex;
+    gap: 8px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--card);
+    border-top: 1px solid var(--bd);
+    padding: 10px;
+    z-index: 25;
+  }
+  .bar .btn {
+    flex: 1;
+  }
+  .hide-m {
+    display: none;
+  }
+  body {
+    padding-bottom: 70px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}

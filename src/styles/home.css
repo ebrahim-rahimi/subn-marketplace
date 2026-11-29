@@ -1,0 +1,38 @@
+.hero {
+  background: var(--teal);
+  color: #f9efe5;
+  border-radius: 18px;
+  padding: 36px 28px;
+  margin: 8px 0 20px;
+}
+.hero h1 {
+  font-size: clamp(26px, 5vw, 42px);
+  max-width: 620px;
+  margin: 0 0 8px;
+}
+.hero p {
+  margin: 0 0 18px;
+  opacity: 0.85;
+}
+.cg {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+.cg a {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 14px;
+  padding: 16px 8px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 13px;
+}
+.cg a:hover {
+  border-color: var(--or);
+}
+.cg span {
+  display: block;
+  font-size: 28px;
+}

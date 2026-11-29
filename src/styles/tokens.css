@@ -1,0 +1,22 @@
+:root {
+  --or: #ec5c27;
+  --teal: #284843;
+  --bg: #f9efe5;
+  --card: #fff;
+  --tx: #1d2b29;
+  --mu: #6b7774;
+  --bd: #e6d9cc;
+  --ok: #2e8b57;
+  --er: #c0392b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --or: #ff6d38;
+    --teal: #3b6b62;
+    --bg: #0f1c1a;
+    --card: #172725;
+    --tx: #f3ebe2;
+    --mu: #9fb0ac;
+    --bd: #2a3f3b;
+  }
+}

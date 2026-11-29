@@ -1,0 +1,75 @@
+.flt {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.row > * {
+  flex: 0 0 auto;
+}
+.sp {
+  flex: 1 !important;
+}
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin: 12px 0;
+  flex-wrap: wrap;
+}
+.tabs button {
+  padding: 8px 16px;
+  border-radius: 99px;
+  border: 1px solid var(--bd);
+  background: var(--card);
+  cursor: pointer;
+  text-transform: capitalize;
+}
+.tabs button.on {
+  background: var(--teal);
+  color: #fff;
+  border-color: var(--teal);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+td,
+th {
+  padding: 8px;
+  border-bottom: 1px solid var(--bd);
+  text-align: left;
+  font-size: 14px;
+}
+.ms {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 14px;
+  min-height: 60vh;
+}
+.cv {
+  padding: 12px;
+  border-bottom: 1px solid var(--bd);
+  cursor: pointer;
+  display: block;
+}
+.cv.on {
+  background: var(--bg);
+}
+.bub {
+  max-width: 75%;
+  padding: 8px 12px;
+  border-radius: 14px;
+  margin: 6px 0;
+  background: var(--bg);
+}
+.bub.me {
+  background: var(--teal);
+  color: #fff;
+  margin-left: auto;
+}
