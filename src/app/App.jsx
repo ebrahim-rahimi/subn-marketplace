@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+﻿import { useState, useEffect, useCallback } from 'react'
 import { C } from '../state/StoreContext.js'
 import { loadDb, saveDb } from '../state/storage.js'
 import { seed } from '../data/seed.js'
@@ -95,7 +95,7 @@ export default function App() {
     }
     const seg = h.split('?')[0].split('/').filter(Boolean)
     const title = seg[0] === 'ad' ? db.listings.find((l) => l.id === seg[1])?.title : names[seg[0]]
-    document.title = title ? title + ' · SUBN' : 'SUBN – Buy and sell used or new'
+    document.title = title ? title + ' Â· SUBN' : 'SUBN â€“ Buy and sell used or new'
   }, [h, db.listings])
   let v
   if (prot && !me) v = <Auth mode="in" next={h} onAuthenticated={startIntro} />
