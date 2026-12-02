@@ -10,7 +10,7 @@ export const CATS = [
 ]
 export const IC = {
   Vehicles: '🚗',
-  Fashion: '👕',
+  Clothings: '👕',
   Electronics: '📱',
   'Home & Garden': '🛋️',
   'Games & Toys': '🎮',
@@ -30,7 +30,7 @@ export const KEY = 'subn.v1'
 export const TXT = {
   about: [
     'About SUBN',
-    'SUBN is a local marketplace where people buy and sell second-hand items safely and simply.',
+    'SUBN is a local marketplace where people buy and sell second-hand and new items fast and safely.',
   ],
   help: [
     'Help center',

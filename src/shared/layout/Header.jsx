@@ -34,7 +34,7 @@ export function Header() {
   return (
     <header>
       <div className="hd">
-        <a href="#/" aria-label="SUBN home">
+        <a className="brand-link" href="#/" aria-label="SUBN home">
           <Logo />
         </a>
         <form
@@ -68,16 +68,16 @@ export function Header() {
             </div>
           )}
         </form>
-        <a className="ic" href="#/favs" aria-label="Favorites">
+        <a className="ic favorite-link" href="#/favs" aria-label="Favorites">
           ♡{fc > 0 && <i>{fc}</i>}
         </a>
-        <a className="ic" href="#/msgs" aria-label="Messages">
+        <a className="ic messages-link" href="#/msgs" aria-label="Messages">
           ✉{un > 0 && <i>{un}</i>}
         </a>
-        <a className="btn" href="#/new">
-          Sell an item
+        <a className="btn sell-link" href="#/new">
+          Sell<span className="sell-extra"> an item</span>
         </a>
-        <div style={{ position: 'relative' }}>
+        <div className="account-menu" style={{ position: 'relative' }}>
           {me ? (
             <>
               <button className="btn o" onClick={() => setM(!m)}>

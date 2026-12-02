@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useC } from '../../state/StoreContext.js'
 import { rid } from '../../shared/lib/id.js'
 
-export function Auth({ mode, next }) {
+export function Auth({ mode, next, onAuthenticated }) {
   const { db, upd, toast, go } = useC(),
     [m, setM] = useState(mode),
     [f, setF] = useState({ name: '', email: '', pw: '' }),
@@ -40,6 +40,7 @@ export function Auth({ mode, next }) {
       })
       toast('Signed in')
     }
+    onAuthenticated?.()
     go(next)
   }
   return (

@@ -84,3 +84,12 @@ header {
   background: var(--bg);
   color: var(--tx);
 }
+
+@media (prefers-color-scheme: dark) {
+  header .logo img {
+    box-sizing: content-box;
+    padding: 3px;
+    border-radius: 8px;
+    background: #f9efe5;
+  }
+}
