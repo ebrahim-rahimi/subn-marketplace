@@ -42,6 +42,30 @@
       req(`/listings/${encodeURIComponent(id)}/status`, { method: 'PATCH', body: { status } }),
     deleteListing: (id) => req(`/listings/${encodeURIComponent(id)}`, { method: 'DELETE' }),
 
+    uploadImage: async (file) => {
+      const formData = new FormData()
+      formData.append('file', file)
+
+      const headers = {}
+      const token = typeof getToken === 'function' ? getToken() : null
+      if (token) headers.Authorization = `Bearer ${token}`
+
+      const res = await fetch(`${root}/uploads/image`, {
+        method: 'POST',
+        headers,
+        credentials: 'include',
+        body: formData,
+      })
+
+      const isJson = res.headers.get('content-type')?.includes('application/json')
+      const data = isJson ? await res.json() : null
+
+      if (!res.ok) {
+        throw new Error(data?.message || data?.error || `Upload failed (${res.status})`)
+      }
+      return data
+    },
+
     toggleFavorite: (uid, lid) =>
       req(`/users/${encodeURIComponent(uid)}/favorites/${encodeURIComponent(lid)}`, {
         method: 'POST',
